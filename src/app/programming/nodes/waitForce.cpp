@@ -11,8 +11,10 @@ WaitForceNode::WaitForceNode(const Window& _window, float _X, float _Y, char _ty
 : Node(_window, _X, _Y, Textures::BlockLongWait),
 mode(_type - '0'),
 text(_window, {"Wait F", "Ждать F"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}),
-moreButton(_window, {">", ">"}, {_X-0.003f, _Y, .height=GUI::Medium, .textColor=BLACK, .backColor=WHITE}),
-lessButton(_window, {"<", "<"}, {_X-0.003f, _Y, .height=GUI::Medium, .textColor=BLACK, .backColor=WHITE}),
+moreButton(_window, {">", ">"}, {_X+(LanguagedText::getLanguage()==Language::Russian ? -0.003f : -0.013f),
+    _Y, .height=GUI::Medium, .textColor=BLACK, .backColor=WHITE}),
+lessButton(_window, {"<", "<"}, {_X+(LanguagedText::getLanguage()==Language::Russian ? -0.003f : -0.013f),
+    _Y, .height=GUI::Medium, .textColor=BLACK, .backColor=WHITE}),
 forceTyper(_window, {_X + (LanguagedText::getLanguage()==Language::Russian ? 0.012f : 0.0f),
     _Y-0.002f, .height=GUI::Medium, .horAli=GUI::Left, .textColor=BLACK, .backColor=WHITE}, 6, _text) {}
 

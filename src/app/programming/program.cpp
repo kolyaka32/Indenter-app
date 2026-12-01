@@ -403,6 +403,9 @@ void Program::update(const Mouse _mouse) {
     for (unsigned i=0; i < nodes.size(); ++i) {
         nodes[i]->update(_mouse.getX());
     }
+    if (currentNode) {
+        currentNode = currentNode->handleUpdate();
+    }
 }
 
 void Program::blit() const {

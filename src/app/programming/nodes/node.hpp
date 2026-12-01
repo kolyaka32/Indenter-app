@@ -24,6 +24,7 @@ enum class NodeType : char {
     // Sensors, waiting until condition
     GetPos       = 'p',  // Command to get and save current position
     WaitForce    = 'f',  // Wait until get [more/less] [force]
+    WaitTime     = 'v',  // Node for wait time in [sec]
     SetForceNull = 'u',  // Set force null [type]
     SetPosNull   = 'y',  // Set position null
     SaveData     = 'a',  // Save collected data as [name]
@@ -31,7 +32,6 @@ enum class NodeType : char {
     // Control commands
     Comment = 'c',  // [Comment] for readability
     Halt    = 'h',  // Stop program execution, set motor to stop 
-    Wait    = 'v',  // Node for wait time in [sec]
     //WhileStart = 'w',  // Infinite loop, store nothing
     //WhileEnd   = 'W',  // Store position of loop start
     //LoopStart  = 'l',  // Basic for-loop, store current position and end (as input parameter)
@@ -126,6 +126,7 @@ public:
     virtual Node* handleGetPos(int pos);
     virtual Node* handlReachPos() const;
     virtual Node* handleReachForce() const;
+    virtual Node* handleUpdate();
     // Save node with it properties
     virtual void save(SDL_IOStream* ofstream);
 };

@@ -200,6 +200,10 @@ Node* Node::handleReachForce() const {
     return (Node*)this;
 }
 
+Node* Node::handleUpdate() {
+    return (Node*)this;
+}
+
 Node::Speed Node::getSpeed(char _letter) const {
     if (_letter > '0' && _letter <= '4') {
         return _letter - '0';
