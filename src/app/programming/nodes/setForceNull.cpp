@@ -8,7 +8,7 @@
 
 
 SetForceNullNode::SetForceNullNode(const Window& _window, float _X, float _Y, char _mode)
-: Node(_window, _X, _Y, Textures::BlockLongAction),
+: Node(_window, _X, _Y, Textures::BlockLongSave),
 mode(_mode - '0'),
 posX(_X + (LanguagedText::getLanguage()==Language::Russian ? 0.01f : 0.002f)),
 text(_window, {"Set F 0 as", "Обнулить F"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}),

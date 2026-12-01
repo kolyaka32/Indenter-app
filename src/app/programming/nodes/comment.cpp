@@ -7,7 +7,7 @@
 
 
 CommentNode::CommentNode(const Window& _window, float _X, float _Y, const char* _val)
-: Node(_window, _X, _Y, Textures::BlockLongWait),
+: Node(_window, _X, _Y, Textures::BlockComment),
 typer(_window, {_X-0.055f, _Y-0.002f, .height=GUI::Medium,
     .horAli=GUI::Left, .textColor=BLACK, .backColor=WHITE}, 17, _val) {}
 

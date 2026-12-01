@@ -8,7 +8,7 @@
 
 
 SetPosNullNode::SetPosNullNode(const Window& _window, float _X, float _Y)
-: Node(_window, _X, _Y, Textures::BlockLongAction),
+: Node(_window, _X, _Y, Textures::BlockLongSave),
 text(_window, {"Set position null", "Обнулить позицию"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}) {}
 
 Node* SetPosNullNode::copy() {

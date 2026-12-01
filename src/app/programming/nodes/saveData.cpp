@@ -8,7 +8,7 @@
 
 
 SaveDataNode::SaveDataNode(const Window& _window, float _X, float _Y, const char* _val)
-: Node(_window, _X, _Y, Textures::BlockLongAction),
+: Node(_window, _X, _Y, Textures::BlockLongSave),
 text(_window, {"Save as", "Сохранить как"}, {_X-rect.w/(2*window.getWidth())+0.005f, _Y, .horAli=GUI::Left}),
 nameTyper(_window, {_X+(LanguagedText::getLanguage()==Language::Russian ? 0.022f : -0.01f), _Y-0.002f,
     .height=GUI::Medium, .horAli=GUI::Left, .textColor=BLACK, .backColor=WHITE}, 6, _val) {}
