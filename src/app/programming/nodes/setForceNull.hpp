@@ -16,9 +16,8 @@ private:
     const float posX;
     GUI::StaticText text;
     GUI::StaticText avarButton;
-    GUI::RectBackplate avarButtonRect;
     GUI::StaticText lastButton;
-    GUI::RectBackplate lastButtonRect;
+    GUI::RectBackplate modeBackplate;
 
 public:
     SetForceNullNode(const Window &window, float X, float Y, char mode = '0');

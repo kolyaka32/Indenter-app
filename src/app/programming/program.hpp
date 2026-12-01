@@ -15,6 +15,7 @@
 #include "nodes/waitForce.hpp"
 #include "nodes/waitTime.hpp"
 #include "nodes/setForceNull.hpp"
+#include "nodes/setPosNull.hpp"
 #include "nodes/saveData.hpp"
 #include "nodes/comment.hpp"
 #include "nodes/halt.hpp"

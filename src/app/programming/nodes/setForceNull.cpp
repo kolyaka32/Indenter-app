@@ -10,25 +10,21 @@
 SetForceNullNode::SetForceNullNode(const Window& _window, float _X, float _Y, char _mode)
 : Node(_window, _X, _Y, Textures::BlockLongAction),
 mode(_mode - '0'),
-posX(_X + (LanguagedText::getLanguage()==Language::Russian ? 0.014f : 0.002f)),
-text(_window, {"Set null as", "Уст. ноль как"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}),
+posX(_X + (LanguagedText::getLanguage()==Language::Russian ? 0.01f : 0.002f)),
+text(_window, {"Set F 0 as", "Обнулить F"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}),
 avarButton(_window, {"avarage", "среднее"}, {posX, _Y, .horAli=GUI::Left, .textColor=BLACK}),
-avarButtonRect(_window, posX+0.027f, _Y, 0.06, 0.03, 1.0, WHITE),
 lastButton(_window, {"last", "последнее"}, {posX, _Y, .horAli=GUI::Left, .textColor=BLACK}),
-lastButtonRect(_window, posX+0.027f, _Y, 0.06, 0.03, 1.0, WHITE) {}
+modeBackplate(_window, posX+0.027f, _Y, 0.065, 0.03, 1.0, WHITE) {}
 
 GUI::Code SetForceNullNode::click(const Mouse _mouse) {
     if (in(_mouse)) {
-        if (mode) {
-            if (lastButtonRect.in(_mouse)) {
+        if (modeBackplate.in(_mouse)) {
+            if (mode) {
                 mode = 0;
-                return GUI::Button1;
-            }
-        } else {
-            if (avarButtonRect.in(_mouse)) {
+            } else {
                 mode = 1;
-                return GUI::Button1;
             }
+            return GUI::Button1;
         }
         disconnectPrevious();
         return GUI::Some;
@@ -45,19 +41,17 @@ void SetForceNullNode::move(float _X, float _Y) {
     Node::move(_X, _Y);
     text.move(_X, _Y);
     avarButton.move(_X, _Y);
-    avarButtonRect.move(_X, _Y);
     lastButton.move(_X, _Y);
-    lastButtonRect.move(_X, _Y);
+    modeBackplate.move(_X, _Y);
 }
 
 void SetForceNullNode::blit() const {
     Node::blit();
     text.blit();
+    modeBackplate.blit();
     if (mode) {
-        avarButtonRect.blit();
         lastButton.blit();
     } else {
-        lastButtonRect.blit();
         avarButton.blit();
     }
 }
@@ -65,10 +59,11 @@ void SetForceNullNode::blit() const {
 Node* SetForceNullNode::use() {
     if (mode) {
         collectedData.setForceNullAsAvar();
+        logger.additional("> Set graph force null as avarage");
     } else {
         collectedData.setForceNullAsLast();
+        logger.additional("> Set graph force null as last");
     }
-    logger.additional("> Set graph null");
     return nextNode;
 }
 
