@@ -42,6 +42,7 @@ fileDialog(_window, "scripts", {"Program file", "Файл программы"}, 
         program.load(window, autosaveFile);
     } else {
         reset();
+        program.reset(window);
     }
 }
 
