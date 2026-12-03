@@ -29,6 +29,7 @@ private:
     GUI::ImageButton haltButton;
     GUI::InfoBox netConnectedInfo;
     GUI::InfoBox stoppedInfo;
+    GUI::InfoBox runInfo;
 
     // Count of saves across which will cycle
     const unsigned autosaveMaxCount = 3;

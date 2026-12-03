@@ -27,6 +27,7 @@ startButton(_window, _X+_W*0.37, _Y-_H*0.45, 0.03, Textures::ResumePauseButton),
 haltButton(_window,  _X+_W*0.45, _Y-_H*0.45, 0.03, Textures::HaltButton),
 netConnectedInfo(_window, {"Not connected", "Не подключён"}, {_X+_W*0.16f, _Y-_H*0.38f, .frame=1}, 1000),
 stoppedInfo(_window, {"Program stopped", "Программа остановлена"}, {_X+_W*0.16f, _Y-_H*0.38f, .frame=1}, 1000),
+runInfo(_window, {"Program running", "Программа работает"}, {_X+_W*0.16f, _Y-_H*0.38f, .frame=1}, 1000),
 fileDialog(_window, "scripts", {"Program file", "Файл программы"}, "prg", "script") {
     // Check autosave count
     if (autosaveCount >= autosaveMaxCount) {
@@ -83,7 +84,11 @@ bool ProgramMenu::click(const Mouse _mouse) {
     }
     // Check on buttons press
     if (newButton.in(_mouse)) {
-        clearOption.open();
+        if (program.isExecuting()) {
+            runInfo.reset();
+        } else {
+            clearOption.open();
+        }
         return true;
     }
     if (saveButton.in(_mouse)) {
@@ -91,7 +96,11 @@ bool ProgramMenu::click(const Mouse _mouse) {
         return true;
     }
     if (loadButton.in(_mouse)) {
-        fileDialog.showOpen(load);
+        if (program.isExecuting()) {
+            runInfo.reset();
+        } else {
+            fileDialog.showOpen(load);
+        }
         return true;
     }
     if (startButton.in(_mouse)) {
@@ -108,29 +117,31 @@ bool ProgramMenu::click(const Mouse _mouse) {
         device.sendStop();
         return true;
     }
-    // Check, if start movement of node
-    switch (program.click(_mouse, &holdingNode)) {
-    case GUI::Some:
-        lastPos = _mouse.getPos();
-        logger.additional("Start holding");
-        return true;
-
-    case GUI::Activate:
-        holdingSubNode = holdingNode->takeSubNode();
-        holdingNode = nullptr;
-        lastPos = _mouse.getPos();
-        logger.additional("Start holding subnode");
-        return true;
+    if (!program.isExecuting()) {
+        // Check, if start movement of node
+        switch (program.click(_mouse, &holdingNode)) {
+        case GUI::Some:
+            lastPos = _mouse.getPos();
+            logger.additional("Start holding");
+            return true;
     
-    default:
-        break;
-    }
-    // Check, if create new node
-    holdingNode = selector.click(_mouse);
-    if (holdingNode) {
-        program.add(holdingNode);
-        lastPos = _mouse.getPos();
-        return true;
+        case GUI::Activate:
+            holdingSubNode = holdingNode->takeSubNode();
+            holdingNode = nullptr;
+            lastPos = _mouse.getPos();
+            logger.additional("Start holding subnode");
+            return true;
+        
+        default:
+            break;
+        }
+        // Check, if create new node
+        holdingNode = selector.click(_mouse);
+        if (holdingNode) {
+            program.add(holdingNode);
+            lastPos = _mouse.getPos();
+            return true;
+        }
     }
     return false;
 }
@@ -173,21 +184,25 @@ void ProgramMenu::unclick(const Mouse _mouse) {
 }
 
 bool ProgramMenu::type(SDL_Keycode _code) {
-    if (selector.type(_code)) {
-        return true;
-    }
-    if (program.type(_code)) {
-        return true;
+    if (!program.isExecuting()) {
+        if (selector.type(_code)) {
+            return true;
+        }
+        if (program.type(_code)) {
+            return true;
+        }
     }
     return false;
 }
 
 bool ProgramMenu::writeString(const char* _str) {
-    if (selector.writeString(_str)) {
-        return true;
-    }
-    if (program.writeString(_str)) {
-        return true;
+    if (!program.isExecuting()) {
+        if (selector.writeString(_str)) {
+            return true;
+        }
+        if (program.writeString(_str)) {
+            return true;
+        }
     }
     return false;
 }
@@ -196,6 +211,7 @@ void ProgramMenu::update(const Mouse _mouse) {
     // Update info boxes
     netConnectedInfo.update();
     stoppedInfo.update();
+    runInfo.update();
     selector.update(_mouse);
 
     // Check for movement of node
@@ -253,14 +269,17 @@ void ProgramMenu::blit() const {
     startButton.blit();
     haltButton.blit();
     netConnectedInfo.blit();
-    stoppedInfo.blit();
-
+    
     program.blit();
     if (holdingSubNode) {
         holdingSubNode->blit();
     }
+
     // Top
+    stoppedInfo.blit();
+    runInfo.blit();
     clearOption.blit();
+
 }
 
 void ProgramMenu::save(void* _userdata, const char* const* _filelist, int _filter) {
