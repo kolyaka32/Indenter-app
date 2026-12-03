@@ -5,50 +5,40 @@
 
 #pragma once
 
-#include "boundedArray.cpp"
+#include "boundedArray.hpp"
 
 
 // Class for storing collected data and show it
 class CollectedData {
- private:
-    BoundedArray<float> positions;
-    BoundedArray<float> forces;
-    BoundedArray<float> temperatures;
-    float prevPos;
-    float posNull;
-    float forceNull;
+public:
+    BoundedArray time;
+    BoundedArray positions;
+    BoundedArray forces;
+    BoundedArray temperatures;
 
- protected:
-    bool saved;  // Flag, is updated since last save
+protected:
+    float prevPos;  // Last get position for better saving
+    bool changed;   // Flag, is changed since last save
 
-    void addData(float position, float force, Uint16 temp);
+    void addData(Uint32 time, float position, float force, Uint16 temp);
 
- public:
+public:
     CollectedData();
     ~CollectedData();
     void reset();
-    void addFrame(float position, float force, Uint16 temp);
+    void addFrame(Uint32 time, float position, float force, Uint16 temp);
 
-    const BoundedArray<float>& getPositions() const;
-    const BoundedArray<float>& getForces() const;
-    const BoundedArray<float>& getTemperatures() const;
-
-    bool isUpdated() const;  // Return true, if updated since last save
     unsigned getLineCount() const;
-    float getLastForce() const;
-    float getLastTemp() const;
-    float getPosNull() const;
-    float getForceNull() const;
 
-    // Set offset of all force elements
-    void setPosNull(float val);
-    void setPosNull();
-    void setForceNull(float forceNull);
+    void setPosNullAsLast();
     void setForceNullAsLast();
     void setForceNullAsAvar();
 
+    bool isChanged() const;  // Return true, if changed since last save
     void trySave(const char* name);
     void save(const char* name);
+
+    bool saveRepeat;  // Flag, is should save repeated data
 };
 
 // Main collected data-storing object

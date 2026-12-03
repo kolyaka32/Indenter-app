@@ -3,6 +3,7 @@
  * <nik.kazankov.05@mail.ru>
  */
 
+ #include <SDL3/SDL_dialog.h>
 #include "window.hpp"
 #include "../define.hpp"
 
@@ -276,14 +277,4 @@ void Window::updateTitle(const char* _name) const {
 
 void Window::updateTitle() const {
     updateTitle(titleText.getString().c_str());
-}
-
-void Window::showSaveFileDialog(SDL_DialogFileCallback _callback, const SDL_DialogFileFilter *_filters,
-    int _nfilters, const char* _default_location, void* _argument) const {
-    SDL_ShowSaveFileDialog(_callback, _argument, window, _filters, _nfilters, _default_location);
-}
-
-void Window::showOpenFileDialog(SDL_DialogFileCallback _callback, const SDL_DialogFileFilter *_filters,
-    int _nfilters, const char* _default_location, bool _allowMany, void* _argument) const {
-    SDL_ShowOpenFileDialog(_callback, _argument, window, _filters, _nfilters, _default_location, _allowMany);
 }

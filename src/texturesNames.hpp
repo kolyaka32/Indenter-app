@@ -37,14 +37,16 @@ enum class Textures : unsigned {
     // Programming part
     BlockStart,
     BlockStop,
+    BlockAction,
+    BlockLongAction,
+    BlockLongWait,
+    BlockLongSave,
+    BlockComment,
     BlockLoopStart,
     BlockLoopMiddle,
     BlockLoopEnd,
     BlockWhileEnd,
-    BlockAction,
-    BlockLongAction,
-    BlockWait,
-    BlockLongWait,
+
     SubBlock,
 
     // Global counter of all textures

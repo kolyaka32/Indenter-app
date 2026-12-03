@@ -5,17 +5,19 @@
 
 #pragma once
 
-#include "getPos.hpp"
+#include "node.hpp"
 
 
-// Node for wait, until force decrease less then target
-class WaitLoseNode : public Node {
+// Node for wait time
+class WaitTime : public Node {
 private:
+    timer exceedTime;
+
     GUI::StaticText text;
-    GUI::TypeBox forceTyper;
+    GUI::TypeBox timeTyper;
 
 public:
-    WaitLoseNode(const Window& window, float X, float Y, const char* text = "5");
+    WaitTime(const Window& window, float X, float Y, const char* force = "10");
 
     // Programming
     Node* copy() override;
@@ -29,7 +31,8 @@ public:
     void blit() const override;
 
     // Execution
+    void reset() override;
     Node* use() override;
-    Node* handleReachForce() const override;
+    Node* handleUpdate() override;
     void save(SDL_IOStream* ofstream) override;
 };

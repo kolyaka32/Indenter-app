@@ -94,7 +94,7 @@ void Program::load(const Window& _window, const char* _fileName) {
 
     // Struct for save nodes with corresponding subNode argument
     struct NodeLoad {
-        char type;  // Not using, for better comparison
+        NodeType type;  // Not using for now, for more subnodes
         Node* node;
         unsigned next;
         unsigned subNode;
@@ -105,7 +105,7 @@ void Program::load(const Window& _window, const char* _fileName) {
     // Read all getted data
     for (char* c = buffer; *c; ++c) {
         // Get type
-        char type = *c;
+        NodeType type = (NodeType)*c;
         c++;
         // Get x position
         float x = getInt(c) / 100.0;
@@ -117,27 +117,28 @@ void Program::load(const Window& _window, const char* _fileName) {
         unsigned subNode = 0;
         char speed = 0;
         char direction = 0;
+        char mode = 0;
         char* text = nullptr;
 
         // Data for switch
         Node* node = nullptr;
         // Create node by text description
         switch (type) {
-        case 'i':
+        case NodeType::Start:
             node = new StartNode{_window, x, y};
             break;
 
-        case 's':
+        case NodeType::SetStop:
             node = new SetStopNode{_window, x, y};
             break;
 
-        case 'm':
+        case NodeType::SetMove:
             speed = getChar(c);
             direction = getChar(c);
             node = new SetMoveNode{_window, x, y, speed, direction};
             break;
 
-        case 'e':
+        case NodeType::SetSteps:
             speed = getChar(c);
             text = getString(c);
             if (text) {
@@ -145,51 +146,48 @@ void Program::load(const Window& _window, const char* _fileName) {
             }
             break;
 
-        case 't':
+        case NodeType::SetTarget:
             speed = getChar(c);
             subNode = getInt(c);
             node = new SetTargetNode{_window, x, y, speed};
             break;
 
-        case 'p':
+        case NodeType::GetPos:
             node = new GetPosNode{_window, x, y};
             break;
 
-        case 'r':
+        case NodeType::WaitForce:
+            mode = getChar(c);
             text = getString(c);
-            if (text) {
-                node = new WaitReachNode{_window, x, y, text};
+            if (mode && text) {
+                node = new WaitForceNode{_window, x, y, mode, text};
             }
             break;
 
-        case 'd':
-            text = getString(c);
-            if (text) {
-                node = new WaitLoseNode{_window, x, y, text};
-            }
+        case NodeType::SetForceNull:
+            mode = getChar(c);
+            node = new SetForceNullNode{_window, x, y, mode};
             break;
 
-        case 'u':
-            // Reinterpret speed as type
-            speed = getChar(c);
-            node = new SetNullNode{_window, x, y, speed};
+        case NodeType::SetPosNull:
+            node = new SetPosNullNode{_window, x, y};
             break;
 
-        case 'a':
+        case NodeType::SaveData:
             text = getString(c);
             if (text) {
                 node = new SaveDataNode{_window, x, y, text};
             }
             break;
 
-        case 'c':
+        case NodeType::Comment:
             text = getString(c);
             if (text) {
                 node = new CommentNode{_window, x, y, text};
             }
             break;
 
-        case 'h':
+        case NodeType::Halt:
             node = new HaltNode{_window, x, y};
             break;
         // ! Finish adding all nodes
@@ -407,6 +405,9 @@ bool Program::writeString(const char* _str) {
 void Program::update(const Mouse _mouse) {
     for (unsigned i=0; i < nodes.size(); ++i) {
         nodes[i]->update(_mouse.getX());
+    }
+    if (currentNode) {
+        currentNode = currentNode->handleUpdate();
     }
 }
 

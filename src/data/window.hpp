@@ -6,7 +6,6 @@
 #pragma once
 
 #include <SDL3/SDL_render.h>
-#include <SDL3/SDL_dialog.h>
 #include "colors.hpp"
 #include "time.hpp"
 #include "preloaded/textures.hpp"
@@ -122,11 +121,8 @@ class Window {
     void setTitle(const LanguagedText newTitles) const;
     void updateTitle() const;
 
-    // Work with dialog
-    void showSaveFileDialog(SDL_DialogFileCallback callback, const SDL_DialogFileFilter *filters,
-        int nfilters, const char *default_location, void* argument = nullptr) const;
-    void showOpenFileDialog(SDL_DialogFileCallback callback, const SDL_DialogFileFilter *filters,
-        int nfilters, const char *default_location, bool allowMany, void* argument = nullptr) const;
+    // Straight access for SDL_Window object
+    friend class FileDialog;
 };
 
 

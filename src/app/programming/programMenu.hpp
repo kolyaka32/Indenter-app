@@ -5,7 +5,6 @@
 
 #pragma once
 
-#include <vector>
 #include "nodeSelector.hpp"
 
 
@@ -30,15 +29,14 @@ private:
     GUI::ImageButton haltButton;
     GUI::InfoBox netConnectedInfo;
     GUI::InfoBox stoppedInfo;
+    GUI::InfoBox runInfo;
 
-    // Save/load system
-    static char* saveName;
-    static char* loadName;
     // Count of saves across which will cycle
     const unsigned autosaveMaxCount = 3;
-    LanguagedText filterText;  // Text for filter hint
-    const SDL_DialogFileFilter filter;  // Filter for selection program file
-    char saveLocation[100];    // Location with directory for save/load programs
+
+    FileDialog fileDialog;
+    static char* saveName;
+    static char* loadName;
 
 public:
     ProgramMenu(const Window& window, float X, float Y, float W, float H);
@@ -58,8 +56,4 @@ public:
     static Program program;
     // Counter for autosave for spread to different files
     static unsigned autosaveCount;
-
-    // Callback functions for save from dialog window
-    static void SDLCALL save(void* userdata, const char* const* filelist, int filter);
-    static void SDLCALL load(void* userdata, const char* const* filelist, int filter);
 };

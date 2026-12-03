@@ -1,0 +1,73 @@
+/*
+ * Copyright (C) 2026, Kazankov Nikolay
+ * <nik.kazankov.05@mail.ru>
+ */
+
+#include "setForceNull.hpp"
+#include "../../output/collectedData.hpp"
+
+
+SetForceNullNode::SetForceNullNode(const Window& _window, float _X, float _Y, char _mode)
+: Node(_window, _X, _Y, Textures::BlockLongSave),
+mode(_mode - '0'),
+posX(_X + (LanguagedText::getLanguage()==Language::Russian ? 0.01f : 0.002f)),
+text(_window, {"Set F 0 as", "Обнулить F"}, {_X-rect.w/2/window.getWidth()+0.005f, _Y, .horAli=GUI::Left}),
+avarButton(_window, {"avarage", "среднее"}, {posX, _Y, .horAli=GUI::Left, .textColor=BLACK}),
+lastButton(_window, {"last", "последнее"}, {posX, _Y, .horAli=GUI::Left, .textColor=BLACK}),
+modeBackplate(_window, posX+0.027f, _Y, 0.065, 0.03, 1.0, WHITE) {}
+
+GUI::Code SetForceNullNode::click(const Mouse _mouse) {
+    if (in(_mouse)) {
+        if (modeBackplate.in(_mouse)) {
+            if (mode) {
+                mode = 0;
+            } else {
+                mode = 1;
+            }
+            return GUI::Button1;
+        }
+        disconnectPrevious();
+        return GUI::Some;
+    }
+    return GUI::None;
+}
+
+Node* SetForceNullNode::copy() {
+    return new SetForceNullNode{window, (rect.x+rect.w/2)/window.getWidth(),
+        (rect.y+rect.h/2)/window.getHeight(), char(mode+'0')};
+}
+
+void SetForceNullNode::move(float _X, float _Y) {
+    Node::move(_X, _Y);
+    text.move(_X, _Y);
+    avarButton.move(_X, _Y);
+    lastButton.move(_X, _Y);
+    modeBackplate.move(_X, _Y);
+}
+
+void SetForceNullNode::blit() const {
+    Node::blit();
+    text.blit();
+    modeBackplate.blit();
+    if (mode) {
+        lastButton.blit();
+    } else {
+        avarButton.blit();
+    }
+}
+
+Node* SetForceNullNode::use() {
+    if (mode) {
+        collectedData.setForceNullAsAvar();
+        logger.additional("> Set graph force null as avarage");
+    } else {
+        collectedData.setForceNullAsLast();
+        logger.additional("> Set graph force null as last");
+    }
+    return nextNode;
+}
+
+void SetForceNullNode::save(SDL_IOStream* _fout) {
+    saveMain(_fout, NodeType::SetForceNull);
+    SDL_IOprintf(_fout, " %c", mode+'0');
+}

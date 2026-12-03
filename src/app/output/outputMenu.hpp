@@ -6,7 +6,7 @@
 #pragma once
 
 #include "collectedData.hpp"
-#include "chart.cpp"
+#include "chart.hpp"
 
 
 // Object for interact with collected data (show and save)
@@ -17,8 +17,8 @@ private:
     GUI::StaticText title;
     SDL_FRect separateRect;
     // Getted data
-    Chart<float, float> forceChart;
-    Chart<float, float> tempertureChart;
+    Chart forceChart;
+    Chart tempertureChart;
     GUI::DynamicText forceText;
     GUI::DynamicText tempText;
     GUI::DynamicText counterText;
@@ -32,10 +32,7 @@ private:
     GUI::TextButton saveButton;
     GUI::TextButton folderButton;
 
-    // Save system
-    LanguagedText filterText;  // Text for filter hint
-    const SDL_DialogFileFilter filter;  // Filter for selection data file
-    char saveLocation[100];    // Location with directory for save/load datas
+    FileDialog fileDialog;
     static char* saveName;
 
 public:
@@ -45,6 +42,4 @@ public:
     bool click(const Mouse mouse);
     void update();
     void blit() const override;
-
-    static SDLCALL void save(void* userdata, const char* const* filelist, int filter);
 };

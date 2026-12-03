@@ -11,7 +11,7 @@ int GetPosNode::counter = 0;
 
 
 GetPosNode::GetPosNode(const Window& _window, float _X, float _Y)
-: Node(_window, _X, _Y, Textures::BlockLongAction),
+: Node(_window, _X, _Y, Textures::BlockLongWait),
 text(_window, {"Save position", "Запомнить точку"}, {_X-rect.w/(2*window.getWidth())+0.005f, _Y, .horAli=GUI::Left}),
 posSubNode(_window, _X + (LanguagedText::getLanguage()==Language::Russian ? 0.05 : 0.03), _Y, counter, this) {
     counter++;
@@ -77,7 +77,7 @@ Node* GetPosNode::handleGetPos(int _pos) {
 }
 
 void GetPosNode::save(SDL_IOStream* _fout) {
-    saveMain(_fout, 'p');
+    saveMain(_fout, NodeType::GetPos);
 }
 
 void GetPosNode::resetCounter() {
