@@ -38,7 +38,7 @@ public:
     void save(const char* fileName) const;
     void load(const Window& window, const char* fileName);
 
-    // Reet prgram to empty
+    // Reest program to empty
     void reset(const Window& window);
     // Start program execution
     void start();
