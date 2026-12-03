@@ -97,10 +97,12 @@ void CollectedData::save(const char* _fileName) {
     if (fout == nullptr) {
         return;
     }
+    // Write data types
+    SDL_IOprintf(fout, "Index; Time; Position; Force; Temperature\n");
 
     // Write data
     for (unsigned i=0; i < positions.size(); ++i) {
-        SDL_IOprintf(fout, "%4d %.2f %.1f; %.3f; %.1f\n", i, time[i], positions[i], forces[i], temperatures[i]);
+        SDL_IOprintf(fout, "%d; %.2f; %.1f; %.3f; %.1f\n", i, time[i], positions[i], forces[i], temperatures[i]);
     }
     changed = false;
 

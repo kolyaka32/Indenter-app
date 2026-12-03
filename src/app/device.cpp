@@ -81,11 +81,10 @@ void Device::parseMessage(const char* _data, unsigned _length) {
         case Get::Packet:
             struct DataPacket {
                 Type type;
-                Padding unused;
+                Uint16 temperature;
                 Uint32 time;
                 float position;
                 float force;
-                Uint16 temperature;
             };
             collectedData.addFrame(((DataPacket*)_data)->time, ((DataPacket*)_data)->position,
                 ((DataPacket*)_data)->force, ((DataPacket*)_data)->temperature);
