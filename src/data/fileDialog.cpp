@@ -25,3 +25,7 @@ void FileDialog::showSave(SDL_DialogFileCallback _callback, void* _argument) con
 void FileDialog::showOpen(SDL_DialogFileCallback _callback, void* _argument) const {
     SDL_ShowOpenFileDialog(_callback, _argument, window, &filter, 1, saveLocation, false);
 }
+
+const char* FileDialog::getFilter() const {
+    return filter.pattern;
+}

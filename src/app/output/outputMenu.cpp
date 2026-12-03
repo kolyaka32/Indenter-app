@@ -109,5 +109,18 @@ void OutputMenu::save(void* _userdata, const char* const* _filelist, int _filter
     if (_filelist == nullptr || _filter < 0) {
         return;
     }
-    SDL_asprintf(&saveName, "%s", *_filelist);
+    const char* file = *_filelist;
+    size_t len = SDL_strlen(file);
+    // Finding dot for type
+    for (int i=len; i > 0; --i) {
+        if (file[i] == '.') {
+            SDL_asprintf(&saveName, "%*s.csv", i, file);
+            return;
+        }
+        if (file[i] == '\\' || file[i] == '/') {
+            break;
+        }
+    }
+    // If not find - adding
+    SDL_asprintf(&saveName, "%s.csv", file);
 }

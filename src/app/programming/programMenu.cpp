@@ -268,8 +268,22 @@ void ProgramMenu::save(void* _userdata, const char* const* _filelist, int _filte
     if (_filelist == nullptr || _filter < 0) {
         return;
     }
-    // Write getted name
-    SDL_asprintf(&saveName, "%s", *_filelist);
+    // ! Move to fileDialog
+    // Select name
+    const char* file = *_filelist;
+    size_t len = SDL_strlen(file);
+    // Finding dot for type
+    for (int i=len; i > 0; --i) {
+        if (file[i] == '.') {
+            SDL_asprintf(&saveName, "%*s.prg", i, file);
+            return;
+        }
+        if (file[i] == '\\' || file[i] == '/') {
+            break;
+        }
+    }
+    // If not find - adding
+    SDL_asprintf(&saveName, "%s.prg", file);
 }
 
 void ProgramMenu::load(void* _userdata, const char* const* _filelist, int _filter) {

@@ -24,4 +24,5 @@ public:
 
     void showSave(SDL_DialogFileCallback callback, void* argument = nullptr) const;
     void showOpen(SDL_DialogFileCallback callback, void* argument = nullptr) const;
+    const char* getFilter() const;
 };
