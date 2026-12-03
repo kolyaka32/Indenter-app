@@ -165,9 +165,12 @@ void Program::load(const Window& _window, const char* _fileName) {
             break;
 
         case NodeType::SetForceNull:
-            // Reinterpret speed as type
-            speed = getChar(c);
-            node = new SetForceNullNode{_window, x, y, speed};
+            mode = getChar(c);
+            node = new SetForceNullNode{_window, x, y, mode};
+            break;
+
+        case NodeType::SetPosNull:
+            node = new SetPosNullNode{_window, x, y};
             break;
 
         case NodeType::SaveData:

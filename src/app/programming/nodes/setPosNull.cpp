@@ -27,11 +27,11 @@ void SetPosNullNode::blit() const {
 }
 
 Node* SetPosNullNode::use() {
-    collectedData.setForceNullAsAvar();
+    collectedData.setPosNullAsLast();
     logger.additional("> Set graph pos null");
     return nextNode;
 }
 
 void SetPosNullNode::save(SDL_IOStream* _fout) {
-    saveMain(_fout, NodeType::SetForceNull);
+    saveMain(_fout, NodeType::SetPosNull);
 }
