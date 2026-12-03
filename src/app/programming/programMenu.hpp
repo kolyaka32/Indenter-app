@@ -56,8 +56,4 @@ public:
     static Program program;
     // Counter for autosave for spread to different files
     static unsigned autosaveCount;
-
-    // Callback functions for save from dialog window
-    static void SDLCALL save(void* userdata, const char* const* filelist, int filter);
-    static void SDLCALL load(void* userdata, const char* const* filelist, int filter);
 };

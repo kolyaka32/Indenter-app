@@ -39,7 +39,7 @@ void OutputMenu::reset() {
 
 bool OutputMenu::click(const Mouse _mouse) {
     if (saveButton.in(_mouse)) {
-        fileDialog.showSave(save);
+        fileDialog.showSave(&saveName);
         return true;
     }
     if (folderButton.in(_mouse)) {
@@ -102,25 +102,4 @@ void OutputMenu::blit() const {
     }
     saveButton.blit();
     folderButton.blit();
-}
-
-void OutputMenu::save(void* _userdata, const char* const* _filelist, int _filter) {
-    // Check, if all avaliable
-    if (_filelist == nullptr || _filter < 0) {
-        return;
-    }
-    const char* file = *_filelist;
-    size_t len = SDL_strlen(file);
-    // Finding dot for type
-    for (int i=len; i > 0; --i) {
-        if (file[i] == '.') {
-            SDL_asprintf(&saveName, "%*s.csv", i, file);
-            return;
-        }
-        if (file[i] == '\\' || file[i] == '/') {
-            break;
-        }
-    }
-    // If not find - adding
-    SDL_asprintf(&saveName, "%s.csv", file);
 }

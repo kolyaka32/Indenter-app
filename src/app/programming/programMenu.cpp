@@ -92,14 +92,14 @@ bool ProgramMenu::click(const Mouse _mouse) {
         return true;
     }
     if (saveButton.in(_mouse)) {
-        fileDialog.showSave(save);
+        fileDialog.showSave(&saveName);
         return true;
     }
     if (loadButton.in(_mouse)) {
         if (program.isExecuting()) {
             runInfo.reset();
         } else {
-            fileDialog.showOpen(load);
+            fileDialog.showOpen(&loadName);
         }
         return true;
     }
@@ -280,36 +280,4 @@ void ProgramMenu::blit() const {
     runInfo.blit();
     clearOption.blit();
 
-}
-
-void ProgramMenu::save(void* _userdata, const char* const* _filelist, int _filter) {
-    // Check, if all avaliable
-    if (_filelist == nullptr || _filter < 0) {
-        return;
-    }
-    // ! Move to fileDialog
-    // Select name
-    const char* file = *_filelist;
-    size_t len = SDL_strlen(file);
-    // Finding dot for type
-    for (int i=len; i > 0; --i) {
-        if (file[i] == '.') {
-            SDL_asprintf(&saveName, "%*s.prg", i, file);
-            return;
-        }
-        if (file[i] == '\\' || file[i] == '/') {
-            break;
-        }
-    }
-    // If not find - adding
-    SDL_asprintf(&saveName, "%s.prg", file);
-}
-
-void ProgramMenu::load(void* _userdata, const char* const* _filelist, int _filter) {
-    // Check, if all avaliable
-    if (_filelist == nullptr || _filter < 0) {
-        return;
-    }
-    // Write getted name
-    SDL_asprintf(&loadName, "%s", *_filelist);
 }

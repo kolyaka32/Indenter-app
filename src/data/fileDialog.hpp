@@ -18,11 +18,19 @@ private:
     char filterText[100];
     char saveLocation[100];  // Location with directory for save/load
 
+    // Struct for showed dialog actions
+    struct DialogData {
+        char** saveName;
+        const char* pattern;
+    };
+
+    static DialogData data;
+    static void SDLCALL dialog(void* userdata, const char* const* filelist, int filter);
+
 public:
     FileDialog(const Window& window, const char* folder, const LanguagedText&& filter, const char* pattern,
         const char* baseName);
 
-    void showSave(SDL_DialogFileCallback callback, void* argument = nullptr) const;
-    void showOpen(SDL_DialogFileCallback callback, void* argument = nullptr) const;
-    const char* getFilter() const;
+    void showSave(char** saveName) const;
+    void showOpen(char** loadName) const;
 };
